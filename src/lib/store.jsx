@@ -4,7 +4,7 @@ import { computeProject } from './project.js'
 
 // Everything the user changes (ticks, dimensions, board choice) lives in localStorage, on this device only.
 const KEY = 'millmakes:v1'
-const empty = { dims: {}, stock: {}, look: {}, steps: {}, checks: {}, shop: {}, shopProjects: PROJECTS.map((p) => p.id) }
+const empty = { dims: {}, stock: {}, look: {}, fridge: {}, steps: {}, checks: {}, shop: {}, shopProjects: PROJECTS.map((p) => p.id) }
 
 function load() {
   try {
@@ -31,6 +31,7 @@ export function StoreProvider({ children }) {
       state,
       setDims: (id, dims) => setState((s) => ({ ...s, dims: { ...s.dims, [id]: dims } })),
       setStock: (id, v) => setState((s) => ({ ...s, stock: { ...s.stock, [id]: v } })),
+      setFridge: (id, v) => setState((s) => ({ ...s, fridge: { ...(s.fridge || {}), [id]: v } })),
       setLook: (id, v) => setState((s) => ({ ...s, look: { ...(s.look || {}), [id]: v } })),
       toggle: (bucket, id, key) =>
         setState((s) => {
@@ -62,7 +63,7 @@ export function useProject(id) {
   const { state } = useStore()
   const project = byId[id]
   const dims = { ...project?.defaults, ...(state.dims[id] || {}) }
-  const stock = state.stock[id] || 'mixed'
+  const stock = state.stock[id] || project?.defaultStock || 'mixed'
   const look = (state.look || {})[id] || project?.defaultLook || 'natural'
   const key = JSON.stringify([id, dims, stock, look])
   const computed = useMemo(() => (project ? computeProject(project, dims, stock, look) : null), [key]) // eslint-disable-line
@@ -77,7 +78,7 @@ export function useAllProjects() {
       PROJECTS.map((p) => {
         const dims = { ...p.defaults, ...(state.dims[p.id] || {}) }
         const look = (state.look || {})[p.id] || p.defaultLook || 'natural'
-        return { project: p, dims, look, computed: computeProject(p, dims, state.stock[p.id] || 'mixed', look) }
+        return { project: p, dims, look, computed: computeProject(p, dims, state.stock[p.id] || p.defaultStock || 'mixed', look) }
       }),
     [key], // eslint-disable-line
   )

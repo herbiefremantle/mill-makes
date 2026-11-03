@@ -40,7 +40,7 @@ function sequenceSteps(steps) {
     const scene = { ...st.scene }
     if (scene.adds) {
       scene.show = [...shown, ...scene.adds]
-      scene.focus = scene.adds.includes('props') ? null : scene.adds
+      scene.focus = scene.focusOnly || (scene.adds.includes('props') ? null : scene.adds)
       shown.push(...scene.adds)
     }
     return { ...st, n: i + 1, scene }

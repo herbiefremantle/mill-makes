@@ -3,10 +3,11 @@ import { useProject, useStore, go } from '../lib/store.jsx'
 import { StepFigure } from '../components/Figures.jsx'
 import { Icon } from '../components/ui.jsx'
 import { LookContext } from '../iso/IsoScene.jsx'
+import FridgeCheck from '../components/FridgeCheck.jsx'
 
 // Full-screen, big-text step view for the workshop: swipe or use arrow keys, keeps the screen awake.
 export default function Workshop({ id, index }) {
-  const { project, computed, look } = useProject(id)
+  const { project, dims, computed, look } = useProject(id)
   const { state, toggle } = useStore()
   const steps = computed?.steps || []
   const i = Math.min(Math.max(0, Number(index) || 0), steps.length - 1)
@@ -86,6 +87,7 @@ export default function Workshop({ id, index }) {
           <div className="mt-4 space-y-4 text-[1.3rem] leading-relaxed">
             {step.body.filter(Boolean).map((p, k) => <p key={k}>{p}</p>)}
           </div>
+          {step.widget === 'fridgeCheck' && <FridgeCheck project={project} dims={dims} dark />}
           {step.fix && <p className="mt-5 text-lg text-[#e0a46a] font-semibold">🔩 {step.fix}</p>}
           <div className="mt-6 rounded-2xl bg-white/6 border border-white/10 p-4">
             <p className="text-xs uppercase tracking-[0.16em] font-semibold text-[#e0a46a]">Why this matters</p>

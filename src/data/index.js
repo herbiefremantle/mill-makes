@@ -17,9 +17,10 @@ import headboard from './headboard.js'
 import tvUnit from './tvunit.js'
 import desk from './desk.js'
 import barTable from './bartable.js'
+import breakfastBar from './breakfastbar.js'
 
 export const PROJECTS = [
-  sideboard, bookcase, cubes, kitchen, table,
+  sideboard, bookcase, cubes, kitchen, breakfastBar, table,
   bench, shoeRack, shelves, planter,
   coffee, sideTable, coatRack, crates, plantStand, logRack, headboard,
   tvUnit, desk, barTable,

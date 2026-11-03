@@ -9,6 +9,7 @@ import { HeroRender, ExplodedView, Drawings, JointFigure, StepFigure, Figure } f
 import { CutTable, CutPlan, cutListText } from '../components/CutPlan.jsx'
 import DimsEditor from '../components/DimsEditor.jsx'
 import ImageSlot from '../components/ImageSlot.jsx'
+import FridgeCheck from '../components/FridgeCheck.jsx'
 
 const Dots = ({ n }) => (
   <span className="inline-flex gap-1 align-middle ml-1.5">
@@ -286,7 +287,7 @@ export function CutListTab({ project, dims, stock, computed }) {
 }
 
 /* 5 · Build steps --------------------------------------------------------- */
-export function StepCard({ project, computed, step, i }) {
+export function StepCard({ project, dims, computed, step, i }) {
   const { state, toggle } = useStore()
   const done = !!(state.steps[project.id] || {})[i]
   const joint = step.joint && project.joints.find((j) => j.kind === step.joint)
@@ -305,6 +306,7 @@ export function StepCard({ project, computed, step, i }) {
         <div className="mt-3 space-y-2 text-[0.95rem] leading-relaxed">
           {step.body.filter(Boolean).map((p, k) => <p key={k}>{p}</p>)}
         </div>
+        {step.widget === 'fridgeCheck' && <FridgeCheck project={project} dims={dims} />}
         {step.fix && (
           <p className="mt-3 text-xs inline-flex items-center gap-1.5 bg-sand rounded-full px-3 py-1.5 font-semibold">
             <Icon name="hammer" className="w-3.5 h-3.5" /> {step.fix}
@@ -333,7 +335,7 @@ export function StepCard({ project, computed, step, i }) {
   )
 }
 
-export function Build({ project, computed }) {
+export function Build({ project, dims, computed }) {
   const { state } = useStore()
   const doneMap = state.steps[project.id] || {}
   const done = Object.keys(doneMap).length
@@ -369,7 +371,7 @@ export function Build({ project, computed }) {
 
       <div className="mt-8 space-y-6">
         {computed.steps.map((s, i) => (
-          <StepCard key={i} project={project} computed={computed} step={s} i={i} />
+          <StepCard key={i} project={project} dims={dims} computed={computed} step={s} i={i} />
         ))}
       </div>
     </>

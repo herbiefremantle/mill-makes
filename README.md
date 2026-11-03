@@ -1,12 +1,13 @@
 # Mill Makes
 
-Step-by-step build guides for 19 pieces of rustic industrial furniture made from reclaimed scaffold boards: a sideboard, a bookcase, a 4 × 4 cube shelf, a kitchen unit (tea station), a chunky trestle table, a hall bench, shoe rack console, wall shelves, planter box, coffee table, side table, coat rack, storage crates, tiered plant stand, log & magazine rack, headboard, TV & media unit, desk and a bar-height table for the common areas of a converted mill.
+Step-by-step build guides for 20 pieces of rustic industrial furniture made from reclaimed scaffold boards: a sideboard, a bookcase, a 4 × 4 cube shelf, a kitchen unit (tea station), a 2 m breakfast bar and kitchenette with a fridge bay, a chunky trestle table, a hall bench, shoe rack console, wall shelves, planter box, coffee table, side table, coat rack, storage crates, tiered plant stand, log & magazine rack, headboard, TV & media unit, desk and a bar-height table for the common areas of a converted mill.
 
 Mobile-first, works offline once installed (PWA), UK prices in £, metric sizes.
 
 ## What's in it
 
-- **Home**: 19 project cards with progress, filterable by difficulty.
+- **Home**: 20 project cards with progress, filterable by difficulty.
+- **Fridge check** (breakfast bar): enter your fridge's size and it warns if the bay is too small, and can resize the bar to fit.
 - **Finish looks**: natural oiled, antique dark (walnut tint) or weathered grey. The illustrations, finishing steps and shopping list change to match.
 - **Seven tabs per project**: Overview, What to find, Tools, Cut list, Build steps, Finish, Safety.
 - **Customise**: change width, depth, height (and number of shelves on the bookcase). The cut list, cutting plan, board count, price and every illustration recalculate.
@@ -60,6 +61,7 @@ Each project has photo slots in `public/images/<project>/`:
 | `bookcase` | `hero.jpg`, `detail-shelf.jpg`, `in-situ.jpg` |
 | `cubes` | `hero.jpg`, `detail-grid.jpg`, `in-situ.jpg` |
 | `kitchen-unit` | `hero.jpg`, `detail-top.jpg`, `in-situ.jpg` |
+| `breakfast-bar-2m` | `hero.jpg`, `joint-closeup.jpg`, `fridge-bay.jpg`, `finishing.jpg` |
 | `table` | `hero.jpg`, `detail-key.jpg`, `in-situ.jpg` |
 | `bench` | `hero.jpg`, `detail-seat.jpg` |
 | `shoe-rack` | `hero.jpg`, `detail-edge.jpg` |
@@ -79,6 +81,8 @@ Each project has photo slots in `public/images/<project>/`:
 Until a file exists, the app shows an illustration, the file name, and the exact AI image prompt (with a copy button). The prompts are also in `public/images/<project>/PROMPTS.md`. Use JPGs about 1600px wide at 4:3. If you change the prompts in `src/data/*.js`, run `npm run prompts` to rewrite the PROMPTS.md files.
 
 ## How it's built
+
+- `content/`: source briefs for projects (for example `breakfast-bar-2m.md`), including where the app deliberately differs from them.
 
 - `src/data/sideboard.js`, `bookcase.js`, `cubes.js`, `kitchen.js`, `table.js`, `bench.js`, `shoerack.js`, `shelves.js`, `planter.js` and one file per further project (with shared preparation steps in `prep.js` and shared parts in `parts.js`): each project as a 3D model (one box per real piece of wood) worked out from the chosen size, plus its steps, fixings, tools, finish and safety notes.
 - `src/lib/geometry.js`: boards, panels, cut-list grouping, surface area and weight.

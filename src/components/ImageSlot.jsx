@@ -11,9 +11,9 @@ export default function ImageSlot({ project, computed, slot }) {
   const [copied, setCopied] = useState(false)
   const src = `images/${project.id}/${slot.file}`
 
-  const placeholder = slot.file.startsWith('boards') ? (
-    <PrepFigure kind="denail" className="w-full h-56" />
-  ) : slot.file.startsWith('detail') ? (
+  const placeholder = slot.prep || slot.file.startsWith('boards') ? (
+    <PrepFigure kind={slot.prep || 'denail'} className="w-full h-56" />
+  ) : slot.joint || slot.file.startsWith('detail') ? (
     <JointFigure kind={slot.joint || project.joints[0].kind} className="w-full h-56" />
   ) : (
     <HeroRender computed={computed} className="w-full h-56" />

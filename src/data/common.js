@@ -95,6 +95,7 @@ export const TOOLS = {
   nailfinder: { name: 'Metal detector pen', why: 'Finds hidden nail stubs before your saw does.' },
   plane: { name: 'Electric planer or No. 4 hand plane', why: 'Flattens cupped boards and evens up joints on tops.' },
   detector: { name: 'Cable and pipe detector', why: 'Checks the wall is safe to drill before fixing anti-tip straps.' },
+  moisture: { name: 'Moisture meter', why: 'Tells you when reclaimed boards are dry enough to build with (aim for under 15%).' },
   holesaw: { name: '60mm hole saw', why: 'Cuts the round hole for the cable grommet.' },
   jigsaw: { name: 'Jigsaw', why: 'Curved or awkward cuts, and finishing rip cuts the circular saw can’t reach.' },
 }

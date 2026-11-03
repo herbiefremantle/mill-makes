@@ -5,7 +5,7 @@ import { LOOKS } from '../iso/IsoScene.jsx'
 import { STOCK_OPTIONS } from '../lib/cutting.js'
 import { BOARD_TIPS, WHERE_TO_BUY, TOOLS, HIRE_NOTE, SANDING, PRO_TIPS, FINISH_STEPS, FINISH_OPTIONS, SAFETY_BASE, COMMON_AREA_RULES } from '../data/common.js'
 import { Section, Card, Stat, Button, Tick, Progress, Note, Icon, Lazy, shareOrCopy } from '../components/ui.jsx'
-import { HeroRender, ExplodedView, Drawings, JointFigure, StepFigure, Figure } from '../components/Figures.jsx'
+import { HeroPhoto, ExplodedView, Drawings, JointFigure, StepFigure, Figure } from '../components/Figures.jsx'
 import { CutTable, CutPlan, cutListText } from '../components/CutPlan.jsx'
 import DimsEditor from '../components/DimsEditor.jsx'
 import ImageSlot from '../components/ImageSlot.jsx'
@@ -44,8 +44,8 @@ export function Overview({ project, dims, stock, look, computed }) {
   const size = sizeOf(project, dims)
   return (
     <>
-      <Figure className="mt-5" caption="Illustration drawn to your chosen size. Add your own photos further down.">
-        <HeroRender computed={computed} className="w-full h-72 sm:h-[26rem]" title={`${project.name}, finished`} />
+      <Figure className="mt-5" caption="The measured drawings further down follow your chosen size.">
+        <HeroPhoto project={project} computed={computed} className="w-full h-72 sm:h-[26rem]" title={`${project.name}, finished`} />
       </Figure>
       <LookPicker project={project} look={look} />
       <p className="serif text-xl leading-snug mt-6">{project.tagline}</p>

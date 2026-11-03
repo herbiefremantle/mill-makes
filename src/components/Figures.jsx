@@ -33,6 +33,17 @@ export function HeroRender({ computed, className = 'w-full h-72 sm:h-96', props 
   return <IsoScene boxes={boxes} hide={props ? [] : ['props']} className={className} title={title} pad={0.07} />
 }
 
+/** The project's hero photo (public/images/<id>/hero.jpg) if one has been added, otherwise the drawn render. */
+export function HeroPhoto({ project, computed, className = 'w-full h-72 sm:h-96', title }) {
+  const [ok, setOk] = useState(false)
+  return (
+    <>
+      <img src={`images/${project.id}/hero.jpg`} alt={title || project.name} onLoad={() => setOk(true)} onError={() => setOk(false)} className={ok ? `${className} object-cover` : 'hidden'} />
+      {!ok && <HeroRender computed={computed} className={className} title={title} />}
+    </>
+  )
+}
+
 export function ExplodedView({ project, computed }) {
   const [amount, setAmount] = useState(1)
   return (

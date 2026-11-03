@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useAllProjects, useStore } from '../lib/store.jsx'
-import { HeroRender } from '../components/Figures.jsx'
+import { HeroPhoto } from '../components/Figures.jsx'
 import { Icon, Progress } from '../components/ui.jsx'
 import { range, money, mergeShopping, sizeOf } from '../lib/project.js'
 import { LookContext } from '../iso/IsoScene.jsx'
@@ -47,7 +47,7 @@ export default function Home() {
               <article className="rounded-3xl overflow-hidden border border-line bg-card shadow-[0_12px_32px_-18px_rgba(60,40,20,0.35)] transition group-hover:-translate-y-0.5 group-hover:shadow-[0_18px_40px_-18px_rgba(60,40,20,0.45)]">
                 <div className="studio">
                   <LookContext.Provider value={look}>
-                    <HeroRender computed={computed} className="w-full h-56" title={project.name} />
+                    <HeroPhoto project={project} computed={computed} className="w-full h-56" title={project.name} />
                   </LookContext.Provider>
                 </div>
                 <div className="p-5">

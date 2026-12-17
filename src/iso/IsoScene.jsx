@@ -131,7 +131,35 @@ function Face({ m, w, h, fill, grain, ua, va, la, b, id, k, focus, ghost, edge, 
   )
 }
 
-function BoxShape({ b, id, k, focus, ghost, look }) {
+// Instruction-manual style: flat faces, crisp outlines, the part you're adding in a warm colour
+const LINE = {
+  part: { top: '#ffffff', front: '#f3efe8', right: '#e2dbcf', stroke: '#2b2620', w: 1.1 },
+  focus: { top: '#fbd8a2', front: '#f1bd77', right: '#dba158', stroke: '#2b2620', w: 1.7 },
+  ghost: { top: '#ffffff', front: '#fbfaf8', right: '#f2efea', stroke: '#c9c1b6', w: 0.8 },
+  steel: { top: '#6b6e72', front: '#4d5054', right: '#3a3c40', stroke: '#1f2023', w: 1 },
+  prop: { top: '#f1eee9', front: '#e5e0d8', right: '#d6d0c6', stroke: '#a39a8e', w: 0.7 },
+}
+
+function LineBox({ b, focus, ghost }) {
+  const c = b.mat === 'steel' ? LINE.steel : b.mat === 'prop' ? LINE.prop : focus ? LINE.focus : ghost ? LINE.ghost : LINE.part
+  const x0 = b.x, y0 = b.y, z0 = b.z, x1 = b.x + b.dx, y1 = b.y + b.dy, z1 = b.z + b.dz
+  const pts = (arr) => arr.map((p) => proj(...p).join(',')).join(' ')
+  const faces = [
+    [c.right, [[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]]],
+    [c.front, [[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]]],
+    [c.top, [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]]],
+  ]
+  return (
+    <g>
+      {faces.map(([fill, p], i) => (
+        <polygon key={i} points={pts(p)} fill={fill} stroke={c.stroke} strokeWidth={c.w} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+      ))}
+    </g>
+  )
+}
+
+function BoxShape({ b, id, k, focus, ghost, look, variant }) {
+  if (variant === 'line') return <LineBox b={b} focus={focus} ghost={ghost} />
   const c = palette(b, ghost, look)
   const la = longAxis(b)
   const x1 = b.x + b.dx, y1 = b.y + b.dy, z1 = b.z + b.dz
@@ -236,7 +264,7 @@ function Label({ x, y, text, fs, dx = 1, dy = -1 }) {
  *  move         { group: [dx,dy,dz] } extra offset for focused parts (shows "slide it in")
  *  annotations  arrows, screws, labels, cut lines, dims
  */
-export default function IsoScene({ boxes, focus = null, hide = [], explode = 0, explodeMap = {}, move = {}, annotations = [], shadow = true, className = '', title, pad = 0.08, ghostOthers = true }) {
+export default function IsoScene({ boxes, focus = null, hide = [], explode = 0, explodeMap = {}, move = {}, annotations = [], shadow = true, className = '', title, pad = 0.08, ghostOthers = true, variant = 'render' }) {
   const look = useContext(LookContext)
   const rid = useId().replace(/[:«»]/g, '')
   const id = 'iso' + rid
@@ -366,7 +394,7 @@ export default function IsoScene({ boxes, focus = null, hide = [], explode = 0, 
       {roomSorted.map((b, i) => (
         <BoxShape key={'r' + i} b={b} id={id} k={k} look={look} />
       ))}
-      {shadow && shadowPts && (
+      {shadow && shadowPts && variant !== 'line' && (
         <g>
           <polygon points={pts(shadowPts.outer)} fill="#3b2a18" opacity="0.22" filter={`url(#${id}-blur)`} />
           {shadowPts.inner.map((p, i) => (
@@ -375,7 +403,7 @@ export default function IsoScene({ boxes, focus = null, hide = [], explode = 0, 
         </g>
       )}
       {sorted.map((b, i) => (
-        <BoxShape key={i} b={b} id={id} k={k} focus={b._focus} ghost={b._ghost} look={look} />
+        <BoxShape key={i} b={b} id={id} k={k} focus={b._focus} ghost={b._ghost} look={look} variant={variant} />
       ))}
       <Annotations items={annotations} id={id} fs={fs} />
     </svg>

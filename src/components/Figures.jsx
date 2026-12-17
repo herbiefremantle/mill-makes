@@ -47,8 +47,8 @@ export function HeroPhoto({ project, computed, className = 'w-full h-72 sm:h-96'
 export function ExplodedView({ project, computed }) {
   const [amount, setAmount] = useState(1)
   return (
-    <Figure caption="Exploded assembly view: drag the slider to pull it apart and put it back together.">
-      <IsoScene boxes={computed.model.boxes} hide={['props']} explode={amount} explodeMap={project.explode} className="w-full h-80 sm:h-[26rem]" title="Exploded assembly" pad={0.04} />
+    <Figure bg="bg-white" caption="Exploded assembly view: drag the slider to pull it apart and put it back together.">
+      <IsoScene boxes={computed.model.boxes} hide={['props']} explode={amount} explodeMap={project.explode} className="w-full h-80 sm:h-[26rem]" title="Exploded assembly" pad={0.04} variant="line" />
       <div className="px-4 pb-4 flex items-center gap-3 no-print">
         <span className="text-xs text-muted w-16">Together</span>
         <input type="range" min="0" max="1" step="0.01" value={amount} onChange={(e) => setAmount(+e.target.value)} className="flex-1" aria-label="Explode amount" />
@@ -94,12 +94,12 @@ export function DrawingsAll({ project, dims, computed }) {
 
 export function JointFigure({ kind, className = 'w-full h-56' }) {
   const s = useMemo(() => jointScene(kind), [kind])
-  return <IsoScene boxes={s.boxes} annotations={s.annotations} className={className} title={`Joint close-up: ${kind}`} shadow={false} pad={0.04} />
+  return <IsoScene boxes={s.boxes} annotations={s.annotations} className={className} title={`Joint close-up: ${kind}`} shadow={false} pad={0.04} variant="line" />
 }
 
 export function PrepFigure({ kind, className = 'w-full h-56' }) {
   const s = useMemo(() => prepScene(kind), [kind])
-  return <IsoScene boxes={s.boxes} annotations={s.annotations} className={className} title={`Preparation: ${kind}`} pad={0.04} />
+  return <IsoScene boxes={s.boxes} annotations={s.annotations} className={className} title={`Preparation: ${kind}`} pad={0.04} variant="line" />
 }
 
 const centroid = (boxes) => {
@@ -129,5 +129,5 @@ export function StepFigure({ computed, step, className = 'w-full h-60 sm:h-72' }
   if (sc.prep) return <PrepFigure kind={sc.prep} className={className} />
   if (sc.joint) return <JointFigure kind={sc.joint} className={className} />
   if (!built) return null
-  return <IsoScene boxes={boxes} hide={built.hide} focus={sc.focus} move={sc.move || {}} annotations={built.annotations} className={className} title={step.title} pad={0.05} />
+  return <IsoScene boxes={boxes} hide={built.hide} focus={sc.focus} move={sc.move || {}} annotations={built.annotations} className={className} title={step.title} pad={0.05} variant="line" />
 }

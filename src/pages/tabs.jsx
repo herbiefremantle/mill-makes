@@ -293,7 +293,7 @@ export function StepCard({ project, dims, computed, step, i }) {
   const joint = step.joint && project.joints.find((j) => j.kind === step.joint)
   return (
     <Card className={`overflow-hidden transition ${done ? 'ring-2 ring-moss/40' : ''}`}>
-      <div className="studio border-b border-line">
+      <div className="bg-white border-b border-line">
         <Lazy height={240}>
           <StepFigure computed={computed} step={step} />
         </Lazy>
@@ -319,7 +319,7 @@ export function StepCard({ project, dims, computed, step, i }) {
         {joint && (
           <details className="mt-3 rounded-xl border border-line overflow-hidden">
             <summary className="px-3.5 py-2.5 text-sm font-semibold cursor-pointer select-none">Joint close-up: {joint.title}</summary>
-            <div className="studio"><JointFigure kind={joint.kind} /></div>
+            <div className="bg-white"><JointFigure kind={joint.kind} /></div>
             <p className="px-3.5 py-2.5 text-sm text-muted">{joint.text}</p>
           </details>
         )}
@@ -359,7 +359,7 @@ export function Build({ project, dims, computed }) {
         <div className="flex gap-3 overflow-x-auto no-scrollbar -mx-4 px-4 pb-2 snap-x">
           {project.joints.map((j) => (
             <Card key={j.kind} className="flex-none w-64 snap-start overflow-hidden">
-              <div className="studio"><Lazy height={180}><JointFigure kind={j.kind} className="w-full h-44" /></Lazy></div>
+              <div className="bg-white"><Lazy height={180}><JointFigure kind={j.kind} className="w-full h-44" /></Lazy></div>
               <div className="p-3.5">
                 <p className="font-semibold text-sm">{j.title}</p>
                 <p className="text-xs text-muted mt-1">{j.text}</p>

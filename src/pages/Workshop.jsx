@@ -78,7 +78,7 @@ export default function Workshop({ id, index }) {
         </div>
 
         <div key={i} className="fade-up">
-          <div className="mt-5 rounded-2xl overflow-hidden studio">
+          <div className="mt-5 rounded-2xl overflow-hidden bg-white">
             <LookContext.Provider value={look}>
               <StepFigure computed={computed} step={step} className="w-full h-64 sm:h-80" />
             </LookContext.Provider>
